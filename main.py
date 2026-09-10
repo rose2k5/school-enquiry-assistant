@@ -1,22 +1,33 @@
+
+import json #import json so as to make use of json module
+# prints welcome message and ask for users name
 print("welcome to RoxieTech")
 name = input("what is your name? ")
-
+# uses formatted strings to customize greetings for the user
 print(f"Welcome {name}")
-faqs = {
-    "what time does school open": "The school opens at 8:00 AM.",
-    "what time does school close": "The school closes at 3:00 PM."
-}
+
+#loads FAQ data from the faqs.json file
+with open("faqs.json", "r") as file:
+    faqs = json.load(file)
+
+# defines a function get_answer and converts users questions to lower case
 def get_answer(question):
-    if question.lower() in faqs:
+    if question.lower() in faqs: # calls the function .lower to convert users text to lower case.
         return faqs[question.lower()]
     else:
         return "I don't have the question right now"
+    
+ # creates a while loop that keeps on running until user types quit.
 while True:
     question = input("what is your enquiry? or type 'quit' to exist. ")
+    # checks if users input is empty
     if question == "":
         print("Please type a question or type 'quit' to exit.")
+
+    # checks if users typed "quit" to exitsince 
     elif question.lower() == "quit":
         print("Goodbye")
+        # break stops the loop once user chooses to quit.
         break
     else:
         print(get_answer(question))
