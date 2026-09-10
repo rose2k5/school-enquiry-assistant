@@ -1,17 +1,21 @@
 print("welcome to RoxieTech")
 name = input("what is your name? ")
+
+print(f"Welcome {name}")
 faqs = {
     "what time does school open": "The school opens at 8:00 AM.",
     "what time does school close": "The school closes at 3:00 PM."
 }
-print(f"Welcome {name}")
+def get_answer(question):
+    if question.lower() in faqs:
+        return faqs[question.lower()]
+    else:
+        return "I don't have the question right now"
 while True:
-    question = input("what is your enquiry? or type 'quit' to exit. ")
+    question = input("what is your enquiry? or type 'quit' to exist. ")
     if question.lower() == "quit":
         print("Goodbye")
         break
-    elif question.lower() in faqs:
-        print(faqs[question.lower()])
     else:
-        print("Sorry I don't have the question right now, any other question?")
+        print(get_answer(question))
 
