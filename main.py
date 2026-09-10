@@ -13,7 +13,9 @@ def get_answer(question):
         return "I don't have the question right now"
 while True:
     question = input("what is your enquiry? or type 'quit' to exist. ")
-    if question.lower() == "quit":
+    if question == "":
+        print("Please type a question or type 'quit' to exit.")
+    elif question.lower() == "quit":
         print("Goodbye")
         break
     else:
