@@ -1,4 +1,3 @@
-
 import json #import json so as to make use of json module
 # prints welcome message and ask for users name
 print("welcome to RoxieTech")
@@ -7,9 +6,14 @@ name = input("what is your name? ")
 print(f"Welcome {name}")
 
 #loads FAQ data from the faqs.json file
-with open("faqs.json", "r") as file:
-    faqs = json.load(file)
-
+try:
+    with open("faqs.json", "r") as file:
+        faqs = json.load(file)
+except FileNotFoundError:
+    print("Error: faqs.json file is missing. Please make sure it exists.")
+    faqs = {}
+if faqs == {}:
+    print("Warning: no FAQ data was found. The assistant won't be able to answer any questions yet.")
 # defines a function get_answer and converts users questions to lower case
 def get_answer(question):
     if question.lower() in faqs: # calls the function .lower to convert users text to lower case.
@@ -24,7 +28,8 @@ while True:
     if question == "":
         print("Please type a question or type 'quit' to exit.")
 
-    # checks if users typed "quit" to exitsince 
+    # checks if users type "quit" to exitsince 90                                                                                                                                                                                                                                                           
+    
     elif question.lower() == "quit":
         print("Goodbye")
         # break stops the loop once user chooses to quit.
