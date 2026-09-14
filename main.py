@@ -28,7 +28,7 @@ while True:
     if question == "":
         print("Please type a question or type 'quit' to exit.")
 
-    # checks if users type "quit" to exitsince 90                                                                                                                                                                                                                                                           
+    # checks if users typet "quit" to exitsince 90                                                                                                                                                                                                                                                           
     
     elif question.lower() == "quit":
         print("Goodbye")
