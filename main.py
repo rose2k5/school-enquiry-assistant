@@ -1,4 +1,9 @@
+import database # brings in our database.py module, so we can create tables and (soon) save/retrieve enquiries
 import json #import json so as to make use of json module
+
+#ensure the enquiries table exists before the program starts running
+database.create_tables()
+
 # prints welcome message and ask for users name
 print("welcome to RoxieTech")
 name = input("what is your name? ")
@@ -28,7 +33,7 @@ while True:
     if question == "":
         print("Please type a question or type 'quit' to exit.")
 
-    # checks if users typet "quit" to exitsince 90                                                                                                                                                                                                                                                           
+    # checks if users typed "quit" to exit.                                                                                                                                                                                                                                                          
     
     elif question.lower() == "quit":
         print("Goodbye")
