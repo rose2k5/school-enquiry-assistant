@@ -1,4 +1,6 @@
 import sqlite3
+import datetime
+
 # open a connection to the school_enquiries.db
 def get_connection():
     connection = sqlite3.connect("school_enquiries.db")
@@ -22,4 +24,15 @@ def create_tables():
     # save the changes permanently to the database file
     connection.commit()
     # close the connection since we are done with it for now
+    connection.close()
+
+def save_enquiry(name, question):
+    connection = get_connection()
+    cursor = connection.cursor()
+    today = str(datetime.date.today()) # convert today's date object into text for storage
+    cursor.execute("""
+        INSERT INTO enquiries (name, question, status, created_at)
+        VALUES (?, ?, ?, ?)
+    """, (name, question, "Pending", today))
+    connection.commit()
     connection.close()

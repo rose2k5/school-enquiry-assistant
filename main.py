@@ -40,5 +40,12 @@ while True:
         # break stops the loop once user chooses to quit.
         break
     else:
-        print(get_answer(question))
+        answer = get_answer(question) #calls the function get_answer
+        if answer == "I don't have the question right now":
+            print(answer)
+            database.save_enquiry(name, question) # saved new enquiries to the database
+            print("Your enquiry has been saved. We'll get back to you soon.")
+        else:
+            print(answer)
+        
 
