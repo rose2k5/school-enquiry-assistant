@@ -47,4 +47,16 @@ def get_all_enquiries():
     rows = cursor.fetchall()
     connection.close()
     return rows
+def update_status(enquiry_id, new_status):
+    connection = get_connection()
+    cursor = connection.cursor()
+    cursor.execute("""
+    UPDATE enquiries
+    SET status = ?
+    WHERE id = ?
+""", (new_status, enquiry_id))
+    connection.commit()
+    connection.close()
+update_status(1, "Resolved")
+  
 #print(get_all_enquiries())

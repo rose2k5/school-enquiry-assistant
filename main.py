@@ -43,11 +43,19 @@ while True:
         enquiries = database.get_all_enquiries()# retrieves all saved enquiries from the database 
         # loop through each saved enquiry and print its details
         for row in enquiries:
+            print(f"ID: {row[0]}")
             print(f"Name: {row[1]}")
-            print(f"Qusetion:{row[2]}")
-            print(f"Status:{row[3]}")
+            print(f"Question: {row[2]}")
+            print(f"Status: {row[3]}")
             print(f"Date: {row[4]}")
             print("----")
+            resolve_id = input("Enter the ID of an enquiry to mark as resolved, or press Enter to skip: ")
+            if resolve_id != "":
+                try:
+                    database.update_status(int(resolve_id), "Resolved")
+                    print("Enquiry marked as resolved.")
+                except ValueError:
+                    print("That wasn't a valid ID number, skipping.")
     else:
         answer = get_answer(question) #calls the function get_answer
         if answer == "I don't have the question right now":
