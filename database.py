@@ -26,6 +26,7 @@ def create_tables():
     # close the connection since we are done with it for now
     connection.close()
 
+
 def save_enquiry(name, question):
     connection = get_connection()
     cursor = connection.cursor()
@@ -36,3 +37,14 @@ def save_enquiry(name, question):
     """, (name, question, "Pending", today))
     connection.commit()
     connection.close()
+
+def get_all_enquiries():
+    connection = get_connection()
+    cursor = connection.cursor()
+    cursor.execute("SELECT * FROM enquiries")
+     #it collects all the matching rows from the query into a Python list.
+    #specifically a list of tuples, one tuple per matching row, regardless of how many rows actually match.
+    rows = cursor.fetchall()
+    connection.close()
+    return rows
+#print(get_all_enquiries())
