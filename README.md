@@ -5,7 +5,12 @@ School Enquiry Assistant is an automated system designed to help schools handle 
 - takes user input, 
 - answers known questions,
 - handles unknown ones, 
+- Saves unanswered enquiries to a SQLite database
+- Basic admin view to see all saved enquiries (type "admin")
 - loops until user quits.
+
+## Admin Access (temporary)
+Type "admin" at the enquiry prompt to view all saved enquiries (name, question, status, date). This is a basic, temporary mechanism for the command-line version. Proper authentication (a real login system) will be added once the project has a web interface.
 
 ## How to Run
 1. Clone this repository
