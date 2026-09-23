@@ -1,8 +1,12 @@
 from fastapi import FastAPI # this is the framework that turns our Python code into a web API
+from pydantic import BaseModel
 import database  # database functions, will use this soon for saving enquiries
 import json 
 
 app = FastAPI() # creates the actual API, everything below builds onto this
+class Enquiry(BaseModel):
+    name: str
+    question: str
 # load the FAQs once when the server starts up, no need to keep re-reading the file
 with open("faqs.json", "r") as file:
 
@@ -22,3 +26,8 @@ def home():
 def ask(question: str):
     answer = get_answer(question)
     return {"answer":answer}
+
+@app.post("/enquiries") #handles POST requests to/enquires
+def create_enquiry(enquiry: Enquiry):
+    database.save_enquiry(enquiry.name, enquiry.question)
+    return {"message":"Enquiry saved sucessfully"}
