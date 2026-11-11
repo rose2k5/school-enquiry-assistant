@@ -4,6 +4,7 @@ import database  # database functions, will use this soon for saving enquiries
 import json 
 
 app = FastAPI() # creates the actual API, everything below builds onto this
+database.create_tables()
 class Enquiry(BaseModel):
     name: str
     question: str
@@ -11,6 +12,7 @@ class Enquiry(BaseModel):
 with open("faqs.json", "r") as file:
 
 # same function from the command-line version, checks if the question has a known answer
+
     faqs = json.load(file)
 def get_answer(question):
     if question.lower() in faqs:
@@ -31,3 +33,15 @@ def ask(question: str):
 def create_enquiry(enquiry: Enquiry):
     database.save_enquiry(enquiry.name, enquiry.question)
     return {"message":"Enquiry saved sucessfully"}
+
+@app.get("/enquiries")
+def get_enquiries():
+    rows = database.get_all_enquiries()
+    result = []
+    for row in rows:
+         result.append({
+                "name": row[0],
+                "question": row[1],
+                "status": row[3],
+                "created_at":row[4]           })
+    return {"enquiries": result}

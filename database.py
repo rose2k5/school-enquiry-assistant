@@ -57,6 +57,6 @@ def update_status(enquiry_id, new_status):
 """, (new_status, enquiry_id))
     connection.commit()
     connection.close()
-update_status(1, "Resolved")
-  
+
+
 #print(get_all_enquiries())
