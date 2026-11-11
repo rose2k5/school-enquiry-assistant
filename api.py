@@ -45,3 +45,8 @@ def get_enquiries():
                 "status": row[3],
                 "created_at":row[4]           })
     return {"enquiries": result}
+# marks one enquiry as resolved, the id comes from the URL path (e.g. /enquiries/2)
+@app.patch("/enquiries/{enquiry_id}")
+def resolve_enquiry(enquiry_id: int):  # int means FastAPI only accepts a whole number here
+    database.update_status(enquiry_id, "Resolved")  # change that enquiry's status in the database
+    return {"message": "Enquiry marked as resolved"}  # confirm to the client that it worked
