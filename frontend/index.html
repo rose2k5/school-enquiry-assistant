@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RoxieTech School Enquiry Assistant</title>
+</head>
+<body>
+    <h1>School Enquiry Assistant</h1>
+
+    <input type="text" id="question" placeholder="Type your question here">
+    <button id="askButton">Ask</button>
+
+    <p id="answer"></p>
+     <div id="enquiryForm" style="display: none;">
+        <p>Leave your name and we will follow up.</p>
+        <input type="text" id="name" placeholder="Your name">
+        <button id="sendButton">Send enquiry</button>
+        <p id="status"></p>
+    </div>
+<script>
+    
+    // find the elements on the page by their ids
+    const questionBox = document.getElementById("question");
+    const askButton = document.getElementById("askButton");
+    const answerArea = document.getElementById("answer");
+    const sendButton = document.getElementById("sendButton");
+    const statusArea = document.getElementById("status");
+
+    // run this when the button is clicked
+    askButton.addEventListener("click", async function () {
+        const question = questionBox.value;
+
+        // send a GET request to the API, like typing the URL in the browser
+        const response = await fetch("/ask?question=" + encodeURIComponent(question));
+        const data = await response.json();
+
+        // show the answer on the page
+        answerArea.textContent = data.answer;
+         // new part: show the form only when the answer is unknown
+    if (data.answer === "I don't have the question right now") {
+        document.getElementById("enquiryForm").style.display = "block";
+    } else {
+        document.getElementById("enquiryForm").style.display = "none";   // fill this in
+    }
+});
+// send an enquiry (POST) when the answer was unknown
+sendButton.addEventListener("click", async function () {
+    const nameBox = document.getElementById("name");
+    const name = nameBox.value.trim();   // trim() removes spaces at the start and end
+
+    // polish 2: don't save an enquiry with an empty name
+    if (name === "") {
+        statusArea.textContent = "Please enter your name.";
+        return;   // stop here, like break, but for a function
+    }
+
+    const response = await fetch("/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: name,
+            question: questionBox.value
+        })
+    });
+    const data = await response.json();
+
+    // polish 1: confirm, clear the name box, and hide the form
+    answerArea.textContent = "Your enquiry has been saved. We will get back to you soon.";
+    nameBox.value = "";
+    statusArea.textContent = "";
+    document.getElementById("enquiryForm").style.display = "none";
+});
+        
+    </script>
+</body>
+</html>
+
+
