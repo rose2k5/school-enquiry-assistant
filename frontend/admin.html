@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RoxieTech Admin</title>
+</head>
+<body>
+    <h1>Enquiries (Admin)</h1>
+    <div id="list"></div>
+
+    <script>
+        const listArea = document.getElementById("list");
+
+        async function loadEnquiries() {
+            const response = await fetch("/enquiries");
+            const data = await response.json();
+
+            listArea.innerHTML = "";   // clear the old list before redrawing
+
+          for (const item of data.enquiries) {
+    const row = document.createElement("p");
+    row.textContent = item.id + " | " + item.name + " | " + item.question + " | " + item.status + " ";
+
+    // only Pending enquiries get a button
+    if (item.status === "Pending") {
+        const button = document.createElement("button");
+        button.textContent = "Mark as resolved";
+
+        button.addEventListener("click", async function () {
+            await fetch("/enquiries/" + item.id, { method: "PATCH" });
+            loadEnquiries();   // redraw the list so the status updates
+        });
+
+        row.appendChild(button);
+    }
+
+    listArea.appendChild(row);
+} 
+    }
+    loadEnquiries();   // run once when the page opens
+    </script>
+</body>
+</html>

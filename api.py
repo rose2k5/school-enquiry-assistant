@@ -1,3 +1,4 @@
+from fastapi.responses import FileResponse
 from fastapi import FastAPI # this is the framework that turns our Python code into a web API
 from pydantic import BaseModel
 import database  # database functions, will use this soon for saving enquiries
@@ -40,8 +41,9 @@ def get_enquiries():
     result = []
     for row in rows:
          result.append({
-                "name": row[0],
-                "question": row[1],
+                "id": row[0],
+                "name": row[1],
+                "question": row[2],
                 "status": row[3],
                 "created_at":row[4]           })
     return {"enquiries": result}
@@ -50,3 +52,11 @@ def get_enquiries():
 def resolve_enquiry(enquiry_id: int):  # int means FastAPI only accepts a whole number here
     database.update_status(enquiry_id, "Resolved")  # change that enquiry's status in the database
     return {"message": "Enquiry marked as resolved"}  # confirm to the client that it worked
+# serves the web page so the browser and the API share the same address
+@app.get("/app")
+def serve_page():
+    return FileResponse("frontend/index.html")
+# serves the admin page
+@app.get("/admin")
+def serve_admin():
+    return FileResponse("frontend/admin.html")
