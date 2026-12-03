@@ -3,3 +3,4 @@ __pycache__/
 .env
 venv/
 school_enquiries.db
+.pytest_cache/
