@@ -1,6 +1,7 @@
 import sqlite3
 import datetime
-
+# the database file name lives in one place, so tests can swap it out
+DB_NAME = "school_enquiries.db"
 # open a connection to the school_enquiries.db
 def get_connection():
     connection = sqlite3.connect("school_enquiries.db")

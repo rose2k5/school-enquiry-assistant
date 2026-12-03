@@ -1,18 +1,33 @@
+import pytest
 from fastapi.testclient import TestClient
 import api
+import database
 
+# the test said it would call my API without starting the server
 client = TestClient(api.app)
 
+
+# pytest said it would run this before every test
+# it told the app to use a temporary database, so my real data stays safe
+@pytest.fixture(autouse=True)
+def temp_database(tmp_path, monkeypatch):
+    monkeypatch.setattr(database, "DB_NAME", str(tmp_path / "test.db"))
+    database.create_tables()
+
+
 def test_known_question_returns_answer():
+    # the user asked what time school opens
     response = client.get("/ask", params={"question": "what time does school open"})
+    # the API said the request worked
     assert response.status_code == 200
+    # the API told the user that school opens at 8:00 AM
     assert response.json()["answer"] == "The school opens at 8:00 AM."
 
-def test_unknown_question_returns_fallback():
-    # A question that is not in faqs.json should get the fallback message.
-    response = client.get("/ask", params={"question": "what is the meaning of life"})
 
+def test_unknown_question_returns_fallback():
+    # the user asked about the meaning of life
+    response = client.get("/ask", params={"question": "what is the meaning of life"})
+    # the API said the request worked
     assert response.status_code == 200
-    # This exact string is also what index.html checks to decide
-    # whether to open the enquiry form, so the two must stay in sync.
+    # the API told the user that it didn't have the question
     assert response.json()["answer"] == "I don't have the question right now"
