@@ -26,9 +26,15 @@
     const statusArea = document.getElementById("status");
 
     // run this when the button is clicked
-    askButton.addEventListener("click", async function () {
-        const question = questionBox.value;
+   askButton.addEventListener("click", async function () {
+    const question = questionBox.value.trim();   // trim() removes spaces at the start and end
 
+    // don't send an empty question to the API
+    if (question === "") {
+        answerArea.textContent = "Please type a question.";
+        document.getElementById("enquiryForm").style.display = "none";
+        return;   // stop here, nothing is sent
+    }
         // send a GET request to the API, like typing the URL in the browser
         const response = await fetch("/ask?question=" + encodeURIComponent(question));
         const data = await response.json();
