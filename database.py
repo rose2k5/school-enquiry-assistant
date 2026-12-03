@@ -4,7 +4,7 @@ import datetime
 DB_NAME = "school_enquiries.db"
 # open a connection to the school_enquiries.db
 def get_connection():
-    connection = sqlite3.connect("school_enquiries.db")
+    connection = sqlite3.connect(DB_NAME)
     return connection
 # this function creates enquiries table if it doesn't already exist
 def create_tables():

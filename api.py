@@ -1,6 +1,6 @@
 from fastapi.responses import FileResponse
 from fastapi import FastAPI # this is the framework that turns our Python code into a web API
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 import database  # database functions, will use this soon for saving enquiries
 import json 
 
@@ -9,6 +9,18 @@ database.create_tables()
 class Enquiry(BaseModel):
     name: str
     question: str
+
+    # this check runs on both name and question before the data is accepted
+    @field_validator("name", "question")
+    @classmethod
+    def must_not_be_blank(cls, value):
+        # remove spaces at the start and end
+        value = value.strip()
+        # nothing left means the user sent an empty value
+        if value == "":
+            raise ValueError("must not be empty")
+        # return the cleaned text so the database saves the trimmed version
+        return value
 # load the FAQs once when the server starts up, no need to keep re-reading the file
 with open("faqs.json", "r") as file:
 
