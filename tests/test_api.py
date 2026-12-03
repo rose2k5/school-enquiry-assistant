@@ -31,3 +31,10 @@ def test_unknown_question_returns_fallback():
     assert response.status_code == 200
     # the API told the user that it didn't have the question
     assert response.json()["answer"] == "I don't have the question right now"
+def test_empty_enquiry_is_rejected():
+    # the user sent an empty name and an empty question
+    response = client.post("/enquiries", json={"name": "", "question": ""})
+    # the API should have refused it (422 means "invalid data")
+    assert response.status_code == 422
+    # and it should have saved nothing
+    assert database.get_all_enquiries() == []
