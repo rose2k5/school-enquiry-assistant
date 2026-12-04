@@ -1,5 +1,5 @@
 from fastapi.responses import FileResponse
-from fastapi import FastAPI # this is the framework that turns our Python code into a web API
+from fastapi import FastAPI, HTTPException  # FastAPI turns our Python code into a web API, HTTPException lets us send error responses like 404
 from pydantic import BaseModel, field_validator
 import database  # database functions, will use this soon for saving enquiries
 import json 
@@ -59,10 +59,14 @@ def get_enquiries():
                 "status": row[3],
                 "created_at":row[4]           })
     return {"enquiries": result}
+
 # marks one enquiry as resolved, the id comes from the URL path (e.g. /enquiries/2)
 @app.patch("/enquiries/{enquiry_id}")
 def resolve_enquiry(enquiry_id: int):  # int means FastAPI only accepts a whole number here
-    database.update_status(enquiry_id, "Resolved")  # change that enquiry's status in the database
+    found = database.update_status(enquiry_id, "Resolved")  # change that enquiry's status, found is True or False
+    # new: if no enquiry had that id, tell the client it doesn't exist
+    if not found:
+        raise HTTPException(status_code=404, detail="Enquiry not found")
     return {"message": "Enquiry marked as resolved"}  # confirm to the client that it worked
 # serves the web page so the browser and the API share the same address
 @app.get("/app")

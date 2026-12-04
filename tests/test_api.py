@@ -38,3 +38,9 @@ def test_empty_enquiry_is_rejected():
     assert response.status_code == 422
     # and it should have saved nothing
     assert database.get_all_enquiries() == []
+
+def test_resolving_missing_enquiry_returns_404():
+    # the user tried to resolve an enquiry that doesn't exist
+    response = client.patch("/enquiries/9999")
+    # the API should have said it was not found
+    assert response.status_code == 404

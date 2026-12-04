@@ -57,7 +57,9 @@ def update_status(enquiry_id, new_status):
     WHERE id = ?
 """, (new_status, enquiry_id))
     connection.commit()
+    # rowcount is how many rows the UPDATE changed, 0 means that id doesn't exist
+    changed = cursor.rowcount
     connection.close()
+    # True if an enquiry was updated, False if it wasn't found
+    return changed > 0
 
-
-#print(get_all_enquiries())
