@@ -28,6 +28,7 @@
     // run this when the button is clicked
    askButton.addEventListener("click", async function () {
     const question = questionBox.value.trim();   // trim() removes spaces at the start and end
+    statusArea.textContent = "";   // new: clear any old message like "Please enter your name."
 
     // don't send an empty question to the API
     if (question === "") {
@@ -46,6 +47,7 @@
         document.getElementById("enquiryForm").style.display = "block";
     } else {
         document.getElementById("enquiryForm").style.display = "none";   // fill this in
+        questionBox.value = "";   // new: known answer, so the question box can be cleared
     }
 });
 // send an enquiry (POST) when the answer was unknown
@@ -72,6 +74,7 @@ sendButton.addEventListener("click", async function () {
     // polish 1: confirm, clear the name box, and hide the form
     answerArea.textContent = "Your enquiry has been saved. We will get back to you soon.";
     nameBox.value = "";
+    questionBox.value = "";   // new: the enquiry is saved, so clear the question too
     statusArea.textContent = "";
     document.getElementById("enquiryForm").style.display = "none";
 });
@@ -79,5 +82,3 @@ sendButton.addEventListener("click", async function () {
     </script>
 </body>
 </html>
-
-
