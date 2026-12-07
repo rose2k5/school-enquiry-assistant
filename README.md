@@ -13,6 +13,32 @@ I built it to learn Python and backend development by solving a real problem. Sc
 - Resolving an enquiry that doesn't exist returns a 404 error
 - A command-line version is also included (`main.py`)
 
+## Screenshots
+
+**Asking a question**
+
+![Question page](screenshots/01-question-page.png)
+
+**Unknown question: the enquiry form appears**
+
+![Enquiry form](screenshots/02-enquiry-form.png)
+
+**Admin login**
+
+![Admin login](screenshots/03-admin-login.png)
+
+**Admin page**
+
+![Admin page](screenshots/04-admin-page.png)
+
+**Tests passing (part 1)**
+
+![Tests passing, part 1](screenshots/05-tests-passing-1.png)
+
+**Tests passing (part 2)**
+
+![Tests passing, part 2](screenshots/06-tests-passing-2.png)
+
 ## Built with
 
 - Python
@@ -153,5 +179,6 @@ school-enquiry-assistant/
 ├── frontend/       # The web pages (index.html, admin.html)
 ├── tests/          # The tests
 ├── docs/           # My notes on HTTP fundamentals
+├── screenshots/   # Screenshots of the app and tests
 └── pytest.ini      # pytest settings
 ```
